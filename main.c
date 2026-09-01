@@ -58,7 +58,7 @@ int main() {
 	struct sockaddr_in servaddr, cli; 
 
 	// socket create and verification 
-	sockfd = socket(AF_INET, SOCK_STREAM, 0); 
+	sockfd = socket(AF_INET, SOCK_STREAM, 0); //need it 
 	if (sockfd == -1) { 
 		printf("socket creation failed...\n"); 
 		exit(0); 
@@ -68,18 +68,18 @@ int main() {
 	bzero(&servaddr, sizeof(servaddr)); 
 
 	// assign IP, PORT 
-	servaddr.sin_family = AF_INET; 
-	servaddr.sin_addr.s_addr = htonl(2130706433); //127.0.0.1
-	servaddr.sin_port = htons(8081); 
+	servaddr.sin_family = AF_INET; // need it
+	servaddr.sin_addr.s_addr = htonl(2130706433); //127.0.0.1 // need it 
+	servaddr.sin_port = htons(8081);  //need it but repalce with atoi(av[1]) for port number from command line argument
   
 	// Binding newly created socket to given IP and verification 
-	if ((bind(sockfd, (const struct sockaddr *)&servaddr, sizeof(servaddr))) != 0) { 
+	if ((bind(sockfd, (const struct sockaddr *)&servaddr, sizeof(servaddr))) != 0) {  //need it
 		printf("socket bind failed...\n"); 
 		exit(0); 
 	} 
 	else
 		printf("Socket successfully binded..\n");
-	if (listen(sockfd, 10) != 0) {
+	if (listen(sockfd, 10) != 0) { // need it 
 		printf("cannot listen\n"); 
 		exit(0); 
 	}
