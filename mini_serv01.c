@@ -11,7 +11,7 @@ typedef struct s_client
 {
 	int id;
 	char msg[5000];
-}t_client;
+} t_client;
 
 // global vars
 t_client clients[1024];
@@ -35,7 +35,7 @@ int main(int ac, char **av)
 	// init socket max_fd FDZERO FDSET
 	if (ac != 2)
 		exitError("Fatal error\n");
-	int sockfd = socket(AF_INET, SOCK_STREAM, 0); //have
+	int sockfd = socket(AF_INET, SOCK_STREAM, 0);
 	if (sockfd == -1)
 		exitError("Fatal error\n");
 	max_fd = sockfd;
@@ -44,12 +44,12 @@ int main(int ac, char **av)
 	// bind and listen
 	struct sockaddr_in sadd;
 	memset(&sadd, 0, sizeof(sadd));
-	sadd.sin_family = AF_INET; //have
-	sadd.sin_addr.s_addr = htonl(2130706433);//have
-	sadd.sin_port = htons(atoi(av[1])); //have
-	if ((bind(sockfd, (const struct sockaddr *)&sadd, sizeof(sadd))) != 0)//have
+	sadd.sin_family = AF_INET;
+	sadd.sin_addr.s_addr = htonl(2130706433);
+	sadd.sin_port = htons(atoi(av[1]));
+	if ((bind(sockfd, (const struct sockaddr *)&sadd, sizeof(sadd))) != 0)
 		exitError("Fatal error\n");
-	if (listen(sockfd, 10) != 0)//have
+	if (listen(sockfd, 10) != 0)
 		exitError("Fatal error\n");
 
 	// loop while(1) select
@@ -86,13 +86,13 @@ int main(int ac, char **av)
 					break;
 				}
 				// brodcast clents sprintf sendmsg bzero j-1
-				else 
+				else
 				{
 					buffRead[read_byts] = '\0';
-					for(int i = 0, j = strlen(clients[fd].msg); i < read_byts && (size_t)j < sizeof(clients[fd].msg)-1;i++,j++)
+					for (int i = 0, j = strlen(clients[fd].msg); i < read_byts && (size_t)j < sizeof(clients[fd].msg) - 1; i++, j++)
 					{
 						clients[fd].msg[j] = buffRead[i];
-						if(clients[fd].msg[j] == '\n')
+						if (clients[fd].msg[j] == '\n')
 						{
 							clients[fd].msg[j] = '\0';
 							sprintf(buffWrite, "client %d: %s\n", clients[fd].id, clients[fd].msg);
