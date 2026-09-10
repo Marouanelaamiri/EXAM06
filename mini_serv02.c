@@ -6,6 +6,7 @@
 #include <netinet/in.h>
 #include <sys/select.h>
 
+//struct
 typedef struct s_client
 {
 	int id;
@@ -16,8 +17,7 @@ typedef struct s_client
 t_client clients[1024];
 char buffRead[5000], buffWrite[6000];
 int max_fd = 0, next_id = 0;
-fd_set active_fds, read_fds, write_fds;
-
+fd_set read_fds, write_fds ,active_fds;
 // helpers
 void exitError(char *str)
 {
